@@ -1,0 +1,43 @@
+# Firmware images and local dumps
+*.rom
+*.ROM
+*.bin
+*.BIN
+*.fd
+*.FD
+*.cap
+*.CAP
+
+# Firmware/tool output
+*.efi
+*.EFI
+*.xdelta
+*.patch.bin
+AmdSetup*.bin
+Setup*.bin
+nvram*.bin
+backup*.bin
+
+# Keys and certificates generated locally
+*.key
+*.pem
+*.der
+*.crt
+*.p12
+*.pfx
+
+# Python/cache/test output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# OS/editor noise
+.DS_Store
+*.swp
+*~
+
+# Local analysis material; use docs/research-log for sanitized notes
+material/
+work/
+tmp/

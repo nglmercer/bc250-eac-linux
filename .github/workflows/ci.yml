@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check shell script syntax
+        run: |
+          set -e
+          for script in scripts/*.sh; do
+            bash -n "$script"
+          done
+
+      - name: Check scripts are executable
+        run: |
+          set -e
+          for script in scripts/*.sh; do
+            test -x "$script" || { echo "$script is not executable"; exit 1; }
+          done
+
+      - name: Reject committed firmware images and keys
+        run: |
+          set -e
+          if find . -path './.git' -prune -o -type f \( -iname '*.rom' -o -iname '*.bin' -o -iname '*.fd' -o -iname '*.cap' -o -iname '*.key' -o -iname '*.pem' -o -iname '*.der' -o -iname '*.p12' -o -iname '*.pfx' \) -print | grep .; then
+            echo 'Forbidden binary firmware/key material committed'
+            exit 1
+          fi
+
+      - name: Check relative Markdown links
+        run: python3 scripts/check-links.py
+
+      - name: Check required project documents exist
+        run: |
+          set -e
+          test -f README.md
+          test -f docs/roadmap.md
+          grep -q 'Milestone 8' docs/roadmap.md
+          grep -q 'TPM 2.0' docs/eac-requirements.md
